@@ -1,0 +1,23 @@
+{% extends 'library/base.html' %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<h2>The Books</h2>
+<ul>
+  {% for book in books %}
+    <li style="margin-bottom: 20px;">
+      <strong>{{ book.title }}</strong> by {{ book.author.name }}<br>
+
+      {% if book.image %}
+        <img src="{{ book.image.url }}" alt="{{ book.title }} cover" width="120"><br>
+      {% endif %}
+
+      Categories:
+      {% for cat in book.categories.all %}
+        {{ cat.name }}{% if not forloop.last %}, {% endif %}
+      {% endfor %}<br>
+
+      Published: {{ book.published }}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}
